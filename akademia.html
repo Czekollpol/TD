@@ -7,10 +7,341 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg: #07090e;
+      --panel: rgba(16, 20, 31, 0.78);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f4f6fa;
+      --muted: #9aa5b8;
+      --amber: #f59e0b;
+      --amber-bright: #fcd34d;
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --amber-border: rgba(245, 158, 11, 0.42);
+      --danger-bg: rgba(34, 14, 20, 0.85);
+      --danger-border: rgba(239, 68, 68, 0.48);
+      --danger-text: #fca5a5;
+      --radius: 24px;
+      --pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+      background-color: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 14% 12%, rgba(245, 158, 11, 0.08), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(30, 58, 138, 0.12), transparent 48%),
+        linear-gradient(180deg, #07090e 0%, #06080d 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .blob-a {
+      width: 440px;
+      height: 440px;
+      top: -140px;
+      left: -110px;
+      background: #f59e0b;
+    }
+
+    .blob-c {
+      width: 340px;
+      height: 340px;
+      top: 45%;
+      right: -110px;
+      background: #1d4ed8;
+    }
+
+    .shell {
+      width: min(1240px, calc(100% - 32px));
+      margin: 24px auto 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .glass-panel {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.07),
+        transparent 62%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .glass-panel:hover::before {
+      opacity: 1;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px 18px;
+      border-radius: var(--pill);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #090b10;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pills a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 10px 16px;
+      border-radius: var(--pill);
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pills a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+
+    .nav-pills a.active {
+      color: #fef3c7;
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber-bright);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      padding: 6px 12px;
+      border-radius: var(--pill);
+      margin-bottom: 16px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.68;
+      max-width: 66ch;
+    }
+
+    .procedure-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section-intro {
+      padding: clamp(26px, 4vw, 38px);
+    }
+
+    .section-intro h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .step-card {
+      padding: clamp(24px, 3.5vw, 34px);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .step-badge {
+      display: grid;
+      place-items: center;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .step-head h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.18rem, 2.2vw, 1.42rem);
+      letter-spacing: -0.015em;
+    }
+
+    .step-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-list {
+      list-style: decimal;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--text);
+    }
+
+    .step-list > li::marker {
+      color: var(--amber);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+    }
+
+    .sub-list {
+      list-style: disc;
+      margin-top: 8px;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .sub-list > li::marker {
+      color: var(--amber);
+    }
+
+    .step-text {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .step-note {
+      color: var(--text);
+    }
+
+    .callout-amber {
+      margin-top: 6px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid var(--amber-border);
+      color: #fef3c7;
+      font-size: 0.95rem;
+    }
+
+    .alert-card {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .badge-danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: var(--radius);
+        padding: 16px;
+      }
+
+      .nav-pills {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-pills a {
+        width: 100%;
+        white-space: normal;
+      }
+    }
+  </style>
 </head>
 <body id="top">
-  <div class="liquid-stage" aria-hidden="true"></div>
   <div class="blob blob-a" aria-hidden="true"></div>
   <div class="blob blob-c" aria-hidden="true"></div>
 
@@ -28,173 +359,164 @@
       </nav>
     </header>
 
-    <main class="content-stage">
-      <div class="procedure-stack">
-        <div class="glass-panel section-intro">
-          <span class="eyebrow">Moduł 01</span>
-          <h2>Plan prowadzenia Akademii LSPD</h2>
-          <p class="lead">
-            Przewiń w dół, aby zapoznać się z kolejnymi etapami prowadzenia Akademii wstępnej —
-            od weryfikacji kandydatów aż po jej oficjalne zamknięcie.
+    <main class="procedure-stack">
+      <div class="glass-panel section-intro">
+        <span class="eyebrow">Moduł 01</span>
+        <h2>Plan prowadzenia Akademii LSPD</h2>
+        <p class="lead">
+          Przewiń w dół, aby zapoznać się z kolejnymi etapami prowadzenia Akademii wstępnej —
+          od weryfikacji kandydatów aż po jej oficjalne zamknięcie.
+        </p>
+      </div>
+
+      <article class="glass-panel step-card">
+        <div class="step-head">
+          <span class="step-badge">I</span>
+          <h3>Wprowadzenie i odprawa wstępna</h3>
+        </div>
+        <div class="step-body">
+          <ol class="step-list">
+            <li><strong>Weryfikacja kandydatów</strong></li>
+            <li>
+              <strong>Sprawdzenie, czy kandydaci spełniają wszystkie wymagania i posiadają:</strong>
+              <ul class="sub-list">
+                <li>Licencje D oraz CDWL, a także ukończone 21 lat.</li>
+                <li>Aktualne badania lekarskie (fizyczne i psychiczne).</li>
+                <li>Zaświadczenie o odbytej służbie wojskowej.</li>
+                <li>Brak Blacklisty na frakcje LSPD / State.</li>
+              </ul>
+            </li>
+            <li><strong>Przeszukanie</strong></li>
+            <li>
+              Jeżeli kandydat posiada wszystkie wymagane dokumenty, należy go przeszukać.
+              W przypadku braku nielegalnych przedmiotów kierujemy go na wyznaczone miejsce zbiórki,
+              natomiast w przypadku ujawnienia nielegalnych przedmiotów należy zatrzymać osobę
+              i odprowadzić ją na cele.
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="glass-panel step-card">
+        <div class="step-head">
+          <span class="step-badge">II</span>
+          <h3>Część szkoleniowa (sala szkoleniowa)</h3>
+        </div>
+        <div class="step-body">
+          <ol class="step-list">
+            <li><strong>Przejście na salę szkoleniową</strong></li>
+            <li>
+              <strong>Przemarsz całej grupy kandydatów na salę szkoleniową w celu omówienia następujących zagadnień:</strong>
+              <ul class="sub-list">
+                <li>Czym jest LSPD oraz jakie posiada wydziały.</li>
+                <li>System szkoleń w LSPD.</li>
+                <li>Przebieg ścieżki kadeta.</li>
+                <li>Podstawowe wyposażenie kadeta.</li>
+                <li>Kody radiowe oraz stany obowiązujące na mieście.</li>
+                <li>Hierarchia frakcji STATE.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="glass-panel step-card">
+        <div class="step-head">
+          <span class="step-badge">III</span>
+          <h3>Część sprawdzenia wiedzy</h3>
+        </div>
+        <div class="step-body">
+          <ol class="step-list">
+            <li><strong>Odpytywanie kandydatów</strong></li>
+            <li>
+              Po przedstawieniu powyższych zagadnień kandydaci ustawiają się w linii przy drzwiach,
+              a członkowie Training Division (TD) biorą ich indywidualnie na sprawdzenie wiedzy
+              z omówionego materiału. Przykładowe pytania:
+              <ul class="sub-list">
+                <li>Wymień hierarchię frakcji STATE.</li>
+                <li>Jaki jest główny cel działania LSPD na wyspie?</li>
+                <li>Wymień wydziały funkcjonujące w LSPD.</li>
+                <li>Wymień podstawowe wyposażenie kadeta (min. 3 elementy).</li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="callout-amber">
+            <strong>WAŻNE:</strong> Odpowiedzi kandydatów nie są punktowane – głównym celem tego
+            etapu jest ocena, czy kandydat jest komunikatywny, samodzielny i nie próbuje ściągać.
+            W przypadku osoby, która nie udzieliła odpowiedzi na większość pytań, ale wykazuje się
+            odpowiednią postawą i zaangażowaniem, wskazane jest przepuszczenie jej do kolejnego etapu.
+          </div>
+        </div>
+      </article>
+
+      <article class="glass-panel step-card">
+        <div class="step-head">
+          <span class="step-badge">IV</span>
+          <h3>Po weryfikacji wiedzy</h3>
+        </div>
+        <div class="step-body">
+          <p class="step-text">
+            Kandydaci, którzy zostali ocenieni pozytywnie, kierowani są pod wyznaczoną ścianę.
+            Następnie zarząd TD dodaje ich do frakcji oraz wypisywany jest wniosek o wpis do bazy danych.
           </p>
         </div>
+      </article>
 
-        <!-- Etap I -->
-        <article class="glass-panel step-card">
-          <div class="step-head">
-            <span class="step-badge">I</span>
-            <h3>Wprowadzenie i odprawa wstępna</h3>
-          </div>
-          <div class="step-body">
-            <ol class="step-list">
-              <li><strong>Weryfikacja kandydatów</strong></li>
-              <li>
-                <strong>Sprawdzenie, czy kandydaci spełniają wszystkie wymagania i posiadają:</strong>
-                <ul class="sub-list">
-                  <li>Licencje D oraz CDWL, a także ukończone 21 lat.</li>
-                  <li>Aktualne badania lekarskie (fizyczne i psychiczne).</li>
-                  <li>Zaświadczenie o odbytej służbie wojskowej.</li>
-                  <li>Brak Blacklisty na frakcje LSPD / State.</li>
-                </ul>
-              </li>
-              <li><strong>Przeszukanie</strong></li>
-              <li>
-                Jeżeli kandydat posiada wszystkie wymagane dokumenty, należy go przeszukać.
-                W przypadku braku nielegalnych przedmiotów kierujemy go na wyznaczone miejsce zbiórki,
-                natomiast w przypadku ujawnienia nielegalnych przedmiotów należy zatrzymać osobę
-                i odprowadzić ją na cele.
-              </li>
-            </ol>
-          </div>
-        </article>
+      <article class="glass-panel step-card">
+        <div class="step-head">
+          <span class="step-badge">V</span>
+          <h3>Odbiór legitymacji (Government)</h3>
+        </div>
+        <div class="step-body">
+          <p class="step-text">
+            Po dopełnieniu wszelkich formalności kadeci (jeszcze bez umundurowania z uwagi na
+            ograniczenia skryptu) udają się w stronę budynku Government i ustawiają się w linii
+            prostej na chodniku obok pralówki. Następnie parami, w towarzystwie jednego
+            funkcjonariusza/agenta, wchodzą do środka w celu odebrania legitymacji od NPC.
+            Po jej odebraniu kadet ustawia się naprzeciwko grupy, która jeszcze nie odebrała
+            swojej legitymacji.
+          </p>
+        </div>
+      </article>
 
-        <!-- Etap II -->
-        <article class="glass-panel step-card">
-          <div class="step-head">
-            <span class="step-badge">II</span>
-            <h3>Część szkoleniowa (sala szkoleniowa)</h3>
-          </div>
-          <div class="step-body">
-            <ol class="step-list">
-              <li><strong>Przejście na salę szkoleniową</strong></li>
-              <li>
-                <strong>Przemarsz całej grupy kandydatów na salę szkoleniową w celu omówienia następujących zagadnień:</strong>
-                <ul class="sub-list">
-                  <li>Czym jest LSPD oraz jakie posiada wydziały.</li>
-                  <li>System szkoleń w LSPD.</li>
-                  <li>Przebieg ścieżki kadeta.</li>
-                  <li>Podstawowe wyposażenie kadeta.</li>
-                  <li>Kody radiowe oraz stany obowiązujące na mieście.</li>
-                  <li>Hierarchia frakcji STATE.</li>
-                </ul>
-              </li>
-            </ol>
-          </div>
-        </article>
+      <article class="glass-panel step-card">
+        <div class="step-head">
+          <span class="step-badge">VI</span>
+          <h3>Zakończenie Akademii</h3>
+        </div>
+        <div class="step-body">
+          <p class="step-text">
+            Po odebraniu wszystkich legitymacji funkcjonariusze wraz z kadetami kierują się na
+            komendę Vespucci. Kadeci przebierają się w swoje stroje służbowe, po czym cała grupa
+            udaje się na podziemny parking w celu omówienia ostatnich szczegółów. Po zakończeniu
+            rozmowy Akademia zostaje oficjalnie zamknięta.
+          </p>
+        </div>
+      </article>
 
-        <!-- Etap III -->
-        <article class="glass-panel step-card">
-          <div class="step-head">
-            <span class="step-badge">III</span>
-            <h3>Część sprawdzenia wiedzy</h3>
-          </div>
-          <div class="step-body">
-            <ol class="step-list">
-              <li><strong>Odpytywanie kandydatów</strong></li>
-              <li>
-                Po przedstawieniu powyższych zagadnień kandydaci ustawiają się w linii przy drzwiach,
-                a członkowie Training Division (TD) biorą ich indywidualnie na sprawdzenie wiedzy
-                z omówionego materiału. Przykładowe pytania:
-                <ul class="sub-list">
-                  <li>Wymień hierarchię frakcji STATE.</li>
-                  <li>Jaki jest główny cel działania LSPD na wyspie?</li>
-                  <li>Wymień wydziały funkcjonujące w LSPD.</li>
-                  <li>Wymień podstawowe wyposażenie kadeta (min. 3 elementy).</li>
-                </ul>
-              </li>
-            </ol>
-
-            <div class="callout-amber">
-              <strong>WAŻNE:</strong> Odpowiedzi kandydatów nie są punktowane – głównym celem tego
-              etapu jest ocena, czy kandydat jest komunikatywny, samodzielny i nie próbuje ściągać.
-              W przypadku osoby, która nie udzieliła odpowiedzi na większość pytań, ale wykazuje się
-              odpowiednią postawą i zaangażowaniem, wskazane jest przepuszczenie jej do kolejnego etapu.
-            </div>
-          </div>
-        </article>
-
-        <!-- Etap IV -->
-        <article class="glass-panel step-card">
-          <div class="step-head">
-            <span class="step-badge">IV</span>
-            <h3>Po weryfikacji wiedzy</h3>
-          </div>
-          <div class="step-body">
-            <p class="step-text">
-              Kandydaci, którzy zostali ocenieni pozytywnie, kierowani są pod wyznaczoną ścianę.
-              Następnie zarząd TD dodaje ich do frakcji oraz wypisywany jest wniosek o wpis do bazy danych.
-            </p>
-          </div>
-        </article>
-
-        <!-- Etap V -->
-        <article class="glass-panel step-card">
-          <div class="step-head">
-            <span class="step-badge">V</span>
-            <h3>Odbiór legitymacji (Government)</h3>
-          </div>
-          <div class="step-body">
-            <p class="step-text">
-              Po dopełnieniu wszelkich formalności kadeci (jeszcze bez umundurowania z uwagi na
-              ograniczenia skryptu) udają się w stronę budynku Government i ustawiają się w linii
-              prostej na chodniku obok pralówki. Następnie parami, w towarzystwie jednego
-              funkcjonariusza/agenta, wchodzą do środka w celu odebrania legitymacji od NPC.
-              Po jej odebraniu kadet ustawia się naprzeciwko grupy, która jeszcze nie odebrała
-              swojej legitymacji.
-            </p>
-          </div>
-        </article>
-
-        <!-- Etap VI -->
-        <article class="glass-panel step-card">
-          <div class="step-head">
-            <span class="step-badge">VI</span>
-            <h3>Zakończenie Akademii</h3>
-          </div>
-          <div class="step-body">
-            <p class="step-text">
-              Po odebraniu wszystkich legitymacji funkcjonariusze wraz z kadetami kierują się na
-              komendę Vespucci. Kadeci przebierają się w swoje stroje służbowe, po czym cała grupa
-              udaje się na podziemny parking w celu omówienia ostatnich szczegółów. Po zakończeniu
-              rozmowy Akademia zostaje oficjalnie zamknięta.
-            </p>
-          </div>
-        </article>
-
-        <!-- Zasady wstępu -->
-        <article class="glass-panel step-card alert-card">
-          <div class="step-head">
-            <span class="step-badge badge-danger">!</span>
-            <h3>WAŻNE – Zasady wstępu na Akademię</h3>
-          </div>
-          <div class="step-body">
-            <p class="step-text">
-              Podczas trwania Akademii wstępnej do szeregów Los Santos Police Department na jej
-              terenie mogą przebywać wyłącznie:
-            </p>
-            <ul class="sub-list">
-              <li>Członkowie wydziału Training Division (TD).</li>
-              <li>Zarząd MC.</li>
-              <li>High Command LSPD.</li>
-            </ul>
-            <p class="step-text step-note">
-              W przypadku napotkania osoby nieupoważnionej należy niezwłocznie wyprosić ją z obszaru
-              Akademii. Jeśli osoba odmawia opuszczenia terenu, należy zgłosić sytuację bezpośrednio
-              do zarządu TD.
-            </p>
-          </div>
-        </article>
-      </div>
+      <article class="glass-panel step-card alert-card">
+        <div class="step-head">
+          <span class="step-badge badge-danger">!</span>
+          <h3>WAŻNE – Zasady wstępu na Akademię</h3>
+        </div>
+        <div class="step-body">
+          <p class="step-text">
+            Podczas trwania Akademii wstępnej do szeregów Los Santos Police Department na jej
+            terenie mogą przebywać wyłącznie:
+          </p>
+          <ul class="sub-list">
+            <li>Członkowie wydziału Training Division (TD).</li>
+            <li>Zarząd MC.</li>
+            <li>High Command LSPD.</li>
+          </ul>
+          <p class="step-text step-note">
+            W przypadku napotkania osoby nieupoważnionej należy niezwłocznie wyprosić ją z obszaru
+            Akademii. Jeśli osoba odmawia opuszczenia terenu, należy zgłosić sytuację bezpośrednio
+            do zarządu TD.
+          </p>
+        </div>
+      </article>
     </main>
   </div>
 
