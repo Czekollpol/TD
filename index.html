@@ -9,17 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="liquid-stage"></div>
-  <div class="blob blob-a"></div>
-  <div class="blob blob-b"></div>
-  <div class="blob blob-c"></div>
+<body id="top">
+  <div class="liquid-stage" aria-hidden="true"></div>
+  <div class="blob blob-a" aria-hidden="true"></div>
+  <div class="blob blob-b" aria-hidden="true"></div>
+  <div class="blob blob-c" aria-hidden="true"></div>
 
   <div class="shell">
     <header class="topbar glass-panel">
       <a href="#start" class="brand" data-tab="start">
         <span class="brand-mark">TD</span>
-        <div class="brand-name">Training Division</div>
+        <span class="brand-name">Training Division</span>
       </a>
 
       <nav class="nav-pills" aria-label="Nawigacja procedur">
@@ -30,7 +30,6 @@
     </header>
 
     <main class="content-stage">
-      <!-- Strona główna (aktywna domyślnie) -->
       <section class="tab-panel active" id="panel-start">
         <div class="bento">
           <div class="hero-glass glass-panel">
@@ -40,20 +39,18 @@
                 Kompendium wiedzy<br>
                 <em>Training Division w LSPD.</em>
               </h1>
-
               <p class="lead">
                 Centralna baza zasad, wytycznych i standardów dla kadetów, instruktorów FTO
-                oraz zdających. Wszystko uporządkowane w jednym, szklanym kokpicie.
+                oraz zdających. Wszystko uporządkowane w jednym miejscu.
               </p>
-
               <div class="cta-group">
-                <a href="#akademia" class="btn-amber" data-jump="akademia">Przejdź do procedur →</a>
+                <a href="#akademia" class="btn-amber" data-tab="akademia">Przejdź do procedur →</a>
               </div>
             </div>
           </div>
 
           <aside class="side-stack">
-            <a href="#akademia" class="tile glass-panel" data-jump="akademia">
+            <a href="#akademia" class="tile glass-panel" data-tab="akademia">
               <div class="tile-info">
                 <span class="tile-num">01</span>
                 <strong>Procedury podczas akademii</strong>
@@ -62,7 +59,7 @@
               <span class="tile-arrow">↗</span>
             </a>
 
-            <a href="#fto" class="tile glass-panel" data-jump="fto">
+            <a href="#fto" class="tile glass-panel" data-tab="fto">
               <div class="tile-info">
                 <span class="tile-num">02</span>
                 <strong>Procedury jako FTO</strong>
@@ -71,7 +68,7 @@
               <span class="tile-arrow">↗</span>
             </a>
 
-            <a href="#szkolenia" class="tile glass-panel" data-jump="szkolenia">
+            <a href="#szkolenia" class="tile glass-panel" data-tab="szkolenia">
               <div class="tile-info">
                 <span class="tile-num">03</span>
                 <strong>Procedury podczas zdawania szkoleń</strong>
@@ -83,12 +80,11 @@
         </div>
       </section>
 
-      <!-- Szkice paneli pod zakładki (treść uzupełnimy w kolejnych krokach) -->
       <section class="tab-panel" id="panel-akademia">
         <div class="glass-panel placeholder-panel">
           <span class="eyebrow">Moduł 01</span>
           <h2>Procedury podczas akademii</h2>
-          <p class="lead">Sekcja w przygotowaniu — w kolejnym kroku wypełnimy ją treścią.</p>
+          <p class="lead">Sekcja w przygotowaniu.</p>
         </div>
       </section>
 
@@ -96,7 +92,7 @@
         <div class="glass-panel placeholder-panel">
           <span class="eyebrow">Moduł 02</span>
           <h2>Procedury jako FTO</h2>
-          <p class="lead">Sekcja w przygotowaniu — w kolejnym kroku wypełnimy ją treścią.</p>
+          <p class="lead">Sekcja w przygotowaniu.</p>
         </div>
       </section>
 
@@ -104,53 +100,57 @@
         <div class="glass-panel placeholder-panel">
           <span class="eyebrow">Moduł 03</span>
           <h2>Procedury podczas zdawania szkoleń</h2>
-          <p class="lead">Sekcja w przygotowaniu — w kolejnym kroku wypełnimy ją treścią.</p>
+          <p class="lead">Sekcja w przygotowaniu.</p>
         </div>
       </section>
     </main>
   </div>
 
   <script>
-    // Efekt szklanego podświetlenia pod kursorem
-    document.querySelectorAll('.glass-panel').forEach(panel => {
-      panel.addEventListener('pointermove', e => {
-        const rect = panel.getBoundingClientRect();
-        panel.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        panel.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      });
-    });
+    (function () {
+      const panels = document.querySelectorAll('.tab-panel');
+      const navLinks = document.querySelectorAll('.nav-pills a[data-tab]');
+      const validTabs = ['start', 'akademia', 'fto', 'szkolenia'];
 
-    // Przełączanie zakładek i powrót na start po kliknięciu logo TD
-    const navLinks = document.querySelectorAll('.nav-pills a');
-    const panels = document.querySelectorAll('.tab-panel');
+      function setTab(tab, updateHash) {
+        const target = validTabs.includes(tab) ? tab : 'start';
 
-    function activateTab(tabName) {
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.dataset.tab === tabName);
-      });
-      panels.forEach(panel => {
-        panel.classList.toggle('active', panel.id === `panel-${tabName}`);
-      });
-    }
+        panels.forEach(panel => {
+          panel.classList.toggle('active', panel.id === 'panel-' + target);
+        });
 
-    navLinks.forEach(link => {
-      link.addEventListener('click', e => {
-        e.preventDefault();
-        activateTab(link.dataset.tab);
-      });
-    });
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.dataset.tab === target);
+        });
 
-    document.querySelectorAll('[data-jump]').forEach(el => {
-      el.addEventListener('click', e => {
-        e.preventDefault();
-        activateTab(el.dataset.jump);
-      });
-    });
+        if (updateHash) {
+          history.replaceState(null, '', target === 'start' ? '#top' : '#' + target);
+        }
+      }
 
-    document.querySelector('.brand[data-tab="start"]').addEventListener('click', e => {
-      e.preventDefault();
-      activateTab('start');
-    });
+      document.querySelectorAll('[data-tab]').forEach(el => {
+        el.addEventListener('click', event => {
+          event.preventDefault();
+          setTab(el.dataset.tab, true);
+        });
+      });
+
+      window.addEventListener('hashchange', () => {
+        const hash = location.hash.replace('#', '');
+        setTab(hash || 'start', false);
+      });
+
+      document.querySelectorAll('.glass-panel').forEach(panel => {
+        panel.addEventListener('pointermove', e => {
+          const rect = panel.getBoundingClientRect();
+          panel.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+          panel.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      const initialHash = location.hash.replace('#', '');
+      setTab(initialHash || 'start', false);
+    })();
   </script>
 </body>
 </html>
