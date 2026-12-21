@@ -12,145 +12,81 @@
 <body id="top">
   <div class="liquid-stage" aria-hidden="true"></div>
   <div class="blob blob-a" aria-hidden="true"></div>
-  <div class="blob blob-b" aria-hidden="true"></div>
   <div class="blob blob-c" aria-hidden="true"></div>
 
   <div class="shell">
     <header class="topbar glass-panel">
-      <a href="#start" class="brand" data-tab="start">
+      <a href="index.html" class="brand">
         <span class="brand-mark">TD</span>
         <span class="brand-name">Training Division</span>
       </a>
 
       <nav class="nav-pills" aria-label="Nawigacja procedur">
-        <a href="#akademia" data-tab="akademia">Procedury podczas akademii</a>
-        <a href="#fto" data-tab="fto">Procedury jako FTO</a>
-        <a href="#szkolenia" data-tab="szkolenia">Procedury podczas zdawania szkoleń</a>
+        <a href="akademia.html">Procedury podczas akademii</a>
+        <a href="fto.html">Procedury jako FTO</a>
+        <a href="szkolenia.html">Procedury podczas zdawania szkoleń</a>
       </nav>
     </header>
 
     <main class="content-stage">
-      <section class="tab-panel active" id="panel-start">
-        <div class="bento">
-          <div class="hero-glass glass-panel">
-            <div class="hero-content">
-              <span class="eyebrow">LSPD Academy Portal</span>
-              <h1>
-                Kompendium wiedzy<br>
-                <em>Training Division w LSPD.</em>
-              </h1>
-              <p class="lead">
-                Centralna baza zasad, wytycznych i standardów dla kadetów, instruktorów FTO
-                oraz zdających. Wszystko uporządkowane w jednym miejscu.
-              </p>
-              <div class="cta-group">
-                <a href="#akademia" class="btn-amber" data-tab="akademia">Przejdź do procedur →</a>
-              </div>
+      <div class="bento">
+        <div class="hero-glass glass-panel">
+          <div class="hero-content">
+            <span class="eyebrow">LSPD Academy Portal</span>
+            <h1>
+              Kompendium wiedzy<br>
+              <em>Training Division w LSPD.</em>
+            </h1>
+            <p class="lead">
+              Centralna baza zasad, wytycznych i standardów dla kadetów, instruktorów FTO
+              oraz zdających. Wszystko uporządkowane w jednym miejscu.
+            </p>
+            <div class="cta-group">
+              <a href="akademia.html" class="btn-amber">Przejdź do procedur →</a>
             </div>
           </div>
-
-          <aside class="side-stack">
-            <a href="#akademia" class="tile glass-panel" data-tab="akademia">
-              <div class="tile-info">
-                <span class="tile-num">01</span>
-                <strong>Procedury podczas akademii</strong>
-                <small>Zasady, musztra i codzienne wytyczne</small>
-              </div>
-              <span class="tile-arrow">↗</span>
-            </a>
-
-            <a href="#fto" class="tile glass-panel" data-tab="fto">
-              <div class="tile-info">
-                <span class="tile-num">02</span>
-                <strong>Procedury jako FTO</strong>
-                <small>Prowadzenie patroli i ocena kadetów</small>
-              </div>
-              <span class="tile-arrow">↗</span>
-            </a>
-
-            <a href="#szkolenia" class="tile glass-panel" data-tab="szkolenia">
-              <div class="tile-info">
-                <span class="tile-num">03</span>
-                <strong>Procedury podczas zdawania szkoleń</strong>
-                <small>Egzaminy, kryteria i zaliczenia</small>
-              </div>
-              <span class="tile-arrow">↗</span>
-            </a>
-          </aside>
         </div>
-      </section>
 
-      <section class="tab-panel" id="panel-akademia">
-        <div class="glass-panel placeholder-panel">
-          <span class="eyebrow">Moduł 01</span>
-          <h2>Procedury podczas akademii</h2>
-          <p class="lead">Sekcja w przygotowaniu.</p>
-        </div>
-      </section>
+        <aside class="side-stack">
+          <a href="akademia.html" class="tile glass-panel">
+            <div class="tile-info">
+              <span class="tile-num">01</span>
+              <strong>Procedury podczas akademii</strong>
+              <small>Zasady, musztra i codzienne wytyczne</small>
+            </div>
+            <span class="tile-arrow">↗</span>
+          </a>
 
-      <section class="tab-panel" id="panel-fto">
-        <div class="glass-panel placeholder-panel">
-          <span class="eyebrow">Moduł 02</span>
-          <h2>Procedury jako FTO</h2>
-          <p class="lead">Sekcja w przygotowaniu.</p>
-        </div>
-      </section>
+          <a href="fto.html" class="tile glass-panel">
+            <div class="tile-info">
+              <span class="tile-num">02</span>
+              <strong>Procedury jako FTO</strong>
+              <small>Prowadzenie patroli i ocena kadetów</small>
+            </div>
+            <span class="tile-arrow">↗</span>
+          </a>
 
-      <section class="tab-panel" id="panel-szkolenia">
-        <div class="glass-panel placeholder-panel">
-          <span class="eyebrow">Moduł 03</span>
-          <h2>Procedury podczas zdawania szkoleń</h2>
-          <p class="lead">Sekcja w przygotowaniu.</p>
-        </div>
-      </section>
+          <a href="szkolenia.html" class="tile glass-panel">
+            <div class="tile-info">
+              <span class="tile-num">03</span>
+              <strong>Procedury podczas zdawania szkoleń</strong>
+              <small>Egzaminy, kryteria i zaliczenia</small>
+            </div>
+            <span class="tile-arrow">↗</span>
+          </a>
+        </aside>
+      </div>
     </main>
   </div>
 
   <script>
-    (function () {
-      const panels = document.querySelectorAll('.tab-panel');
-      const navLinks = document.querySelectorAll('.nav-pills a[data-tab]');
-      const validTabs = ['start', 'akademia', 'fto', 'szkolenia'];
-
-      function setTab(tab, updateHash) {
-        const target = validTabs.includes(tab) ? tab : 'start';
-
-        panels.forEach(panel => {
-          panel.classList.toggle('active', panel.id === 'panel-' + target);
-        });
-
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.dataset.tab === target);
-        });
-
-        if (updateHash) {
-          history.replaceState(null, '', target === 'start' ? '#top' : '#' + target);
-        }
-      }
-
-      document.querySelectorAll('[data-tab]').forEach(el => {
-        el.addEventListener('click', event => {
-          event.preventDefault();
-          setTab(el.dataset.tab, true);
-        });
+    document.querySelectorAll('.glass-panel').forEach(panel => {
+      panel.addEventListener('pointermove', e => {
+        const rect = panel.getBoundingClientRect();
+        panel.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+        panel.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
       });
-
-      window.addEventListener('hashchange', () => {
-        const hash = location.hash.replace('#', '');
-        setTab(hash || 'start', false);
-      });
-
-      document.querySelectorAll('.glass-panel').forEach(panel => {
-        panel.addEventListener('pointermove', e => {
-          const rect = panel.getBoundingClientRect();
-          panel.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
-          panel.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
-        });
-      });
-
-      const initialHash = location.hash.replace('#', '');
-      setTab(initialHash || 'start', false);
-    })();
+    });
   </script>
 </body>
 </html>
