@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TD // Akademia LSPD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="liquid-stage"></div>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+
+  <div class="shell">
+    <header class="topbar glass-panel">
+      <a href="#akademia" class="brand">
+        <span class="brand-mark">TD</span>
+        <div class="brand-name">Training Division</div>
+      </a>
+
+      <nav class="nav-pills" aria-label="Nawigacja procedur">
+        <a href="#akademia" class="active">Procedury podczas akademii</a>
+        <a href="#fto">Procedury jako FTO</a>
+        <a href="#szkolenia">Procedury podczas zdawania szkoleń</a>
+      </nav>
+    </header>
+
+    <main class="content-stage">
+      <!-- Miejsce na sekcje treści, które dodamy w kolejnych krokach -->
+    </main>
+  </div>
+
+  <script>
+    // Efekt szklanego podświetlenia pod kursorem
+    document.querySelectorAll('.glass-panel').forEach(panel => {
+      panel.addEventListener('pointermove', e => {
+        const rect = panel.getBoundingClientRect();
+        panel.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        panel.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Przełączanie aktywnej zakładki
+    const navLinks = document.querySelectorAll('.nav-pills a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
